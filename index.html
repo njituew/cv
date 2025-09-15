@@ -1,177 +1,171 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Egor Glinnik — Resume</title>
+  <title>CV</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --accent: #0d9488; /* бирюзовый */
-      --bg: #f9fafb; /* светло-серый фон */
-      --card: #ffffff;
-      --muted: #6b7280;
-      --text: #111827;
+    :root{
+      --bg: #0b1220;
+      --panel: #0f1724;
+      --accent: #00d1c1;
+      --muted: #98a0aa;
+      --text: #e6eef3;
+      --pill-text: #012225;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 32px;
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:40px 20px;
     }
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      background: var(--card);
-      border-radius: 16px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
-      padding: 40px;
+    .wrap{max-width:1000px;margin:0 auto}
+    .card{
+      display:grid;
+      grid-template-columns:320px 1fr;
+      gap:32px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;
+      padding:28px;
+      box-shadow:0 10px 30px rgba(2,6,23,0.6);
+      border:1px solid rgba(255,255,255,0.03);
     }
-    header {
-      text-align: center;
-      margin-bottom: 32px;
-    }
-    header h1 {
-      font-size: 32px;
-      font-weight: 700;
-    }
-    header p {
-      font-size: 18px;
-      color: var(--muted);
-    }
-    .section {
-      margin-bottom: 28px;
-    }
-    .section h2 {
-      font-size: 18px;
-      font-weight: 600;
-      margin-bottom: 12px;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-    .skills, .languages, .contact {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .pill {
-      background: #f3f4f6;
-      border-radius: 20px;
-      padding: 6px 14px;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .project, .edu-item, .exp-item {
-      margin-bottom: 16px;
-    }
-    .project-title, .edu-title, .exp-title {
-      font-weight: 600;
-    }
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-    footer {
-      text-align: center;
-      font-size: 14px;
-      color: var(--muted);
-      margin-top: 24px;
-    }
-    svg {
-      width: 16px;
-      height: 16px;
-      fill: var(--accent);
+    /* SIDEBAR */
+    .sidebar{background:transparent;padding:6px 12px}
+    .name{font-size:26px;font-weight:700;color:var(--text);letter-spacing:-0.2px}
+    .role{color:var(--muted);margin-top:6px;font-weight:500}
+    .contact{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+    .contact a{display:inline-flex;align-items:center;gap:10px;color:var(--accent);text-decoration:none;font-weight:600}
+    .contact .muted{color:var(--muted);font-weight:500}
+    .skills-section{margin-top:22px}
+    .section-title{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:1px;margin-bottom:12px}
+    .skills{display:flex;flex-wrap:wrap;gap:8px}
+    .skill-pill{background:var(--accent);color:var(--pill-text);padding:8px 12px;border-radius:999px;font-weight:600;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,0.25)}
+    .meta-pill{background:rgba(255,255,255,0.02);color:var(--muted);padding:6px 12px;border-radius:999px;font-size:13px}
+
+    /* MAIN */
+    .main{padding:6px 6px}
+    .section{margin-bottom:20px}
+    .section h2{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin:0 0 12px 0}
+    .project{margin-bottom:14px}
+    .project a{color:var(--accent);font-weight:700;font-size:16px}
+    .project p{margin:6px 0 0;color:var(--muted)}
+    .exp-list{color:var(--text);margin-left:18px}
+    .edu{color:var(--text)}
+
+    /* footer */
+    .footer{margin-top:6px;color:var(--muted);font-size:13px}
+
+    /* ICONS */
+    svg.icon{width:18px;height:18px;display:inline-block}
+    svg.icon path{fill:var(--accent)}
+
+    /* responsive */
+    @media (max-width:860px){
+      .card{grid-template-columns:1fr;}
+      .sidebar{order:2}
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Egor Glinnik</h1>
-      <p>Python Developer</p>
-      <div class="contact" style="justify-content:center;margin-top:8px;">
-        <span class="pill">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 0C5.372 0 0 5.373 0 12c0 6.627 5.372 12 12 12s12-5.373 12-12c0-6.627-5.372-12-12-12zm5.707 7.293-1.414 8.485c-.1.57-.41.708-.828.44l-2.293-1.688-1.106 1.064c-.122.121-.225.225-.457.225l.162-2.317 4.218-3.811c.184-.162-.04-.252-.283-.09l-5.213 3.277-2.248-.7c-.488-.154-.498-.488.102-.72l8.775-3.384c.406-.148.762.099.63.707z"/></svg>
-          @zearbyte
-        </span>
-        <span class="pill">Moscow, Russia</span>
-      </div>
-    </header>
+  <div class="wrap">
+    <div class="card" role="region" aria-label="Резюме - Egor Glinnik">
+      <aside class="sidebar">
+        <div class="name">Egor Glinnik</div>
+        <div class="role">Python Developer</div>
 
-    <section class="section">
-      <h2>Projects</h2>
-      <div class="project">
-        <div class="project-title"><a href="https://github.com/njituew/ai_project_tgbot">AI Sports Coach Telegram Bot</a></div>
-        <div>Telegram bot that uses LLMs to provide training plans and feedback.</div>
-      </div>
-      <div class="project">
-        <div class="project-title"><a href="https://github.com/njituew/video-stabilization">Video Stabilization Tool</a></div>
-        <div>Algorithmic video stabilization with Python tooling.</div>
-      </div>
-      <div class="project">
-        <div class="project-title"><a href="https://github.com/chibrus/py_ds_hh">HeadHunter Parser & Analysis</a></div>
-        <div>Data parsing and analysis of vacancies from HeadHunter.</div>
-      </div>
-      <div class="project">
-        <div class="project-title"><a href="https://github.com/njituew/Weather">The Weather Search App</a></div>
-        <div>Search app for weather information with API and frontend integration.</div>
-      </div>
-    </section>
+        <div class="contact">
+          <a href="https://t.me/m/JURny-07MGQy" target="_blank" rel="noopener noreferrer" title="Telegram">
+            <!-- Telegram icon (accent fill) -->
+            <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 0C5.372 0 0 5.373 0 12c0 6.627 5.372 12 12 12s12-5.373 12-12c0-6.627-5.372-12-12-12zm5.148 7.332l-1.896 8.99c-.14.66-.555.85-1.12.627l-2.89-1.84-1.39 1.34c-.154.148-.287.277-.55.277l.2-2.912 4.514-4.06c.198-.178-.04-.276-.312-.15l-5.01 2.98-2.13-.664c-.462-.144-.456-.476.092-.71l9.38-3.55c.428-.164.82.105.64.96z"/>
+            </svg>
+            @zearbyte
+          </a>
 
-    <section class="section">
-      <h2>Skills</h2>
-      <div class="skills">
-        <span class="pill">Python</span>
-        <span class="pill">FastAPI</span>
-        <span class="pill">Docker</span>
-        <span class="pill">Git</span>
-        <span class="pill">PostgreSQL</span>
-        <span class="pill">Pandas</span>
-        <span class="pill">NumPy</span>
-        <span class="pill">Bash</span>
-        <span class="pill">Linux</span>
-        <span class="pill">MacOS</span>
-      </div>
-    </section>
+          <div class="muted meta-pill">Moscow, Russia</div>
+        </div>
 
-    <section class="section">
-      <h2>Additional experience</h2>
-      <div class="exp-item">
-        <ul>
-          <li>Programming of microcontrollers & microcomputers (Arduino, Raspberry Pi, PLD)</li>
-          <li>Developing projects using AI (llama, Mistral AI, GigaChat)</li>
-          <li>Parsers development</li>
-          <li>Educational tasks in Docker</li>
-          <li>Developing Bash-scripts</li>
-          <li>API development</li>
-        </ul>
-      </div>
-    </section>
+        <div class="skills-section">
+          <div class="section-title">Skills</div>
+          <div class="skills">
+            <div class="skill-pill">Python</div>
+            <div class="skill-pill">FastAPI</div>
+            <div class="skill-pill">Docker</div>
+            <div class="skill-pill">Git</div>
+            <div class="skill-pill">PostgreSQL</div>
+            <div class="skill-pill">Pandas</div>
+            <div class="skill-pill">NumPy</div>
+            <div class="skill-pill">Bash</div>
+            <div class="skill-pill">Linux</div>
+            <div class="skill-pill">macOS</div>
+          </div>
+        </div>
 
-    <section class="section">
-      <h2>Education</h2>
-      <div class="edu-item">
-        <div class="edu-title">HSE University</div>
-        <div>BS — Information Science and Computation Technology | 2023–2027</div>
-      </div>
-    </section>
+        <div style="margin-top:22px">
+          <div class="section-title">Languages</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="meta-pill">Russian — Native</div>
+            <div class="meta-pill">English — Intermediate</div>
+          </div>
+        </div>
 
-    <section class="section">
-      <h2>Languages</h2>
-      <div class="languages">
-        <span class="pill">Russian — Native</span>
-        <span class="pill">English — Intermediate</span>
-      </div>
-    </section>
-    
+      </aside>
+
+      <main class="main">
+        <section class="section">
+          <h2>Projects</h2>
+
+          <div class="project">
+            <a href="https://github.com/njituew/ai_project_tgbot" target="_blank" rel="noopener noreferrer">AI Sports Coach Telegram Bot</a>
+            <p>A Telegram bot that uses LLM to generate personal training plans and diets.</p>
+          </div>
+
+          <div class="project">
+            <a href="https://github.com/njituew/video-stabilization" target="_blank" rel="noopener noreferrer">Video stabilization tool</a>
+            <p>An application for video stabilization.</p>
+          </div>
+
+          <div class="project">
+            <a href="https://github.com/chibrus/py_ds_hh" target="_blank" rel="noopener noreferrer">HeadHunter parser</a>
+            <p>IT job parser and data analysis.</p>
+          </div>
+
+          <div class="project">
+            <a href="https://github.com/njituew/Weather" target="_blank" rel="noopener noreferrer">Weather search app</a>
+            <p>The weather search application for the selected location.</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Additional experience</h2>
+          <ul class="exp-list">
+            <li>Programming of microcontrollers & microcomputers (Arduino, Raspberry Pi, PLD)</li>
+            <li>Developing projects using LLM (llama, Mistral AI, GigaChat)</li>
+            <li>Parsers development</li>
+            <li>Building environments, performing tasks in Docker</li>
+            <li>Automating tasks using Bash scripts</li>
+            <li>REST API Design and Development</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <h2>Education</h2>
+          <div class="edu">
+            <div style="font-weight:600">HSE University</div>
+            <div class="muted">BS — Information Science and Computation Technology | 2023–2027</div>
+          </div>
+        </section>
+
+      </main>
+
+    </div>
   </div>
 </body>
 </html>
