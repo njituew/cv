@@ -123,15 +123,29 @@ body {
 }
 
 .section {
-    margin-bottom: 20px;
+    margin-bottom: 28px;
 }
 
 .section h2 {
-    font-size: 13px;
-    color: var(--accent);
+    font-size: 14px;
+    color: var(--text);
     text-transform: uppercase;
-    letter-spacing: 1px;
-    margin: 0 0 12px 0;
+    letter-spacing: 1.2px;
+    margin: 0 0 18px 0;
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 8px;
+}
+
+.section h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 1px;
 }
 
 .project {
@@ -162,17 +176,15 @@ body {
 }
 
 .project a {
-    color: var(--accent);
+    color: var(--text);
     font-weight: 700;
-    font-size: 16px;
+    font-size: 17px;
     text-decoration: none;
     transition: color 0.2s ease;
 }
 
 .project a:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 2px;
+    color: var(--accent);
 }
 
 .project p {
