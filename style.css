@@ -28,6 +28,7 @@ body {
 .wrap {
     max-width: 1000px;
     margin: 0 auto;
+    padding-bottom: 40px; /* Добавьте эту строку */
 }
 
 .card {
