@@ -1,10 +1,12 @@
 :root {
-    --bg: #0b1220;
-    --panel: #0f1724;
+    --bg: #0a0f1a;
+    --panel: #101828;
     --accent: #00d1c1;
-    --muted: #98a0aa;
+    --accent-dim: rgba(0, 209, 193, 0.5);
+    --muted: #8b96a5;
     --text: #e6eef3;
-    --pill-text: #012225;
+    --border: rgba(255, 255, 255, 0.08);
+    --radius: 8px;
 }
 
 * {
@@ -17,125 +19,149 @@ html, body {
 
 body {
     margin: 0;
-    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    font-family: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    padding: 40px 20px;
+    padding: 56px 20px;
+    font-size: 15px;
+    line-height: 1.5;
 }
 
 .wrap {
-    max-width: 1000px;
+    max-width: 960px;
     margin: 0 auto;
-    padding-bottom: 40px; /* Добавьте эту строку */
+    padding-bottom: 40px;
 }
 
 .card {
     display: grid;
-    grid-template-columns: 320px 1fr;
-    gap: 32px;
-    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-    border-radius: 14px;
-    padding: 28px;
-    box-shadow: 0 10px 30px rgba(2,6,23,0.6);
-    border: 1px solid rgba(255,255,255,0.03);
+    grid-template-columns: 280px 1fr;
+    gap: 0;
 }
 
 /* SIDEBAR */
 .sidebar {
     background: transparent;
-    padding: 6px 12px;
+    padding: 0 40px 0 0;
+    border-right: 1px solid var(--border);
 }
 
 .name {
-    font-size: 26px;
+    font-size: 30px;
     font-weight: 700;
     color: var(--text);
-    letter-spacing: -0.2px;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
 }
 
 .role {
-    color: var(--muted);
-    margin-top: 6px;
+    display: inline-block;
+    color: var(--accent);
+    margin-top: 10px;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px;
     font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
 }
 
 .contact {
-    margin-top: 18px;
+    margin-top: 24px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
 }
 
 .contact a {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 10px;
-    color: var(--accent);
+    color: var(--muted);
     text-decoration: none;
-    font-weight: 600;
+    font-weight: 500;
+    font-size: 13.5px;
+    padding: 7px 10px;
+    margin-left: -10px;
+    border-radius: var(--radius);
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.contact a:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.contact a:hover svg.icon path {
+    fill: var(--accent);
 }
 
 .contact .muted {
     color: var(--muted);
     font-weight: 500;
+    font-size: 13px;
+    padding: 2px 0;
 }
 
 .skills-section {
-    margin-top: 22px;
+    margin-top: 28px;
 }
 
 .section-title {
-    font-size: 12px;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px;
     text-transform: uppercase;
     color: var(--muted);
-    letter-spacing: 1px;
-    margin-bottom: 12px;
+    letter-spacing: 0.1em;
+    margin-bottom: 14px;
 }
 
 .skills {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
 }
 
 .skill-pill {
-    background: var(--accent);
-    color: var(--pill-text);
-    padding: 8px 12px;
-    border-radius: 999px;
-    font-weight: 600;
-    font-size: 13px;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    background: rgba(0, 209, 193, 0.07);
+    color: var(--accent);
+    border: 1px solid rgba(0, 209, 193, 0.25);
+    padding: 5px 10px;
+    border-radius: var(--radius);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-weight: 500;
+    font-size: 12px;
 }
 
 .meta-pill {
-    background: rgba(255,255,255,0.02);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
     color: var(--muted);
-    padding: 6px 12px;
-    border-radius: 999px;
+    padding: 5px 10px;
+    border-radius: var(--radius);
     font-size: 13px;
 }
 
 /* MAIN */
 .main {
-    padding: 6px 6px;
+    padding: 0 0 0 40px;
 }
 
 .section {
-    margin-bottom: 28px;
+    margin-bottom: 32px;
 }
 
 .section h2 {
-    font-size: 14px;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px;
     color: var(--text);
     text-transform: uppercase;
-    letter-spacing: 1.2px;
-    margin: 0 0 18px 0;
-    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin: 0 0 20px 0;
+    font-weight: 500;
     position: relative;
-    padding-bottom: 8px;
+    padding-bottom: 10px;
 }
 
 .section h2::after {
@@ -143,15 +169,14 @@ body {
     position: absolute;
     bottom: 0;
     left: 0;
-    width: 40px;
+    width: 28px;
     height: 2px;
     background: var(--accent);
-    border-radius: 1px;
 }
 
 .project {
-    margin-bottom: 20px;
-    padding-bottom: 20px;
+    margin-bottom: 22px;
+    padding-bottom: 22px;
     position: relative;
 }
 
@@ -162,10 +187,7 @@ body {
     left: 0;
     width: 100%;
     height: 1px;
-    background: linear-gradient(90deg, 
-        rgba(255,255,255,0.05) 0%, 
-        rgba(255,255,255,0.1) 50%, 
-        rgba(255,255,255,0.05) 100%);
+    background: var(--border);
 }
 
 .project:last-child {
@@ -179,9 +201,9 @@ body {
 .project a {
     color: var(--text);
     font-weight: 700;
-    font-size: 17px;
+    font-size: 16.5px;
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color 0.15s ease;
 }
 
 .project a:hover {
@@ -191,62 +213,83 @@ body {
 .project p {
     margin: 8px 0 0;
     color: var(--muted);
-    line-height: 1.5;
+    line-height: 1.55;
+    font-size: 14px;
 }
 
 /* PROJECT TECHNOLOGIES */
 .project-tech {
     display: flex;
     flex-wrap: wrap;
-    gap: 5px;
-    margin: 6px 0 8px 0;
+    gap: 6px;
+    margin: 8px 0 8px 0;
 }
 
 .tech-pill {
-    background: rgba(255,255,255,0.05);
+    background: transparent;
     color: var(--muted);
-    border: 1px solid rgba(255,255,255,0.08);
+    border: 1px solid var(--border);
     padding: 3px 8px;
-    border-radius: 10px;
-    font-size: 10px;
+    border-radius: 6px;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 10.5px;
     font-weight: 500;
     line-height: 1.2;
-    letter-spacing: 0.1px;
-    transition: all 0.2s ease;
+    letter-spacing: 0.02em;
+    transition: color 0.15s ease, border-color 0.15s ease;
     text-transform: lowercase;
 }
 
 .tech-pill:hover {
     color: var(--accent);
-    background: rgba(0,209,193,0.08);
-    border-color: rgba(0,209,193,0.2);
-    transform: translateY(-1px);
+    border-color: var(--accent-dim);
 }
 
 /* EXPERIENCE & EDUCATION */
 .exp-list {
     color: var(--text);
-    margin-left: 18px;
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.exp-list li {
+    line-height: 1.5;
 }
 
 .edu {
     color: var(--text);
+    font-size: 14.5px;
 }
 
 /* ICONS */
 svg.icon {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     display: inline-block;
+    flex-shrink: 0;
 }
 
 svg.icon path {
-    fill: var(--accent);
+    fill: var(--muted);
+    transition: fill 0.15s ease;
 }
 
 /* RESPONSIVE */
-@media (max-width: 860px) {
+@media (max-width: 768px) {
     .card {
         grid-template-columns: 1fr;
+    }
+    .sidebar {
+        padding: 0 0 32px 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 32px;
+    }
+    .main {
+        padding: 0;
     }
 }
